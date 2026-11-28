@@ -580,6 +580,22 @@ form.f.wide{width:500px}
     feed.scrollTo({left: feed.scrollLeft >= max-5 ? 0 : feed.scrollLeft + 304, behavior:"smooth"});
   };
 
+  // Latest Instagram posts (refreshed daily by the deploy workflow into instagram.json)
+  fetch("instagram.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    var posts = (d && d.posts || []).filter(function(p){ return p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl; });
+    if (!posts.length) return;
+    feed.innerHTML = "";
+    posts.forEach(function(p){
+      var a = document.createElement("a");
+      a.href = p.permalink || "https://www.instagram.com/vic.in.bloom/";
+      a.target = "_blank"; a.rel = "noopener";
+      var img = document.createElement("img");
+      img.src = p.sizes.medium.mediaUrl; img.loading = "lazy";
+      img.alt = (p.prunedCaption || "Instagram post by @vic.in.bloom").slice(0, 120);
+      a.appendChild(img); feed.appendChild(a);
+    });
+  }).catch(function(){ /* keep the built-in photos */ });
+
   // Shop buttons
   document.querySelectorAll(".buy").forEach(function(b){ b.onclick = function(){ document.getElementById("buyNote").classList.add("on"); }; });
 

@@ -8,10 +8,14 @@ on:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
+  schedule:
+    # Refresh the Instagram posts once a day (06:17 Amsterdam winter time)
+    - cron: "17 5 * * *"
+  workflow_dispatch:
 
 jobs:
   build_and_deploy_job:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
@@ -19,6 +23,14 @@ jobs:
         with:
           submodules: true
           lfs: false
+      - name: Fetch latest Instagram posts (Behold)
+        continue-on-error: true
+        run: |
+          curl -fsSL --max-time 30 https://feeds.behold.so/CMcokg3zYrRqZehC2G7H -o instagram.tmp \
+            && python3 -c "import json;d=json.load(open('instagram.tmp'));assert d.get('posts')" \
+            && mv instagram.tmp instagram.json \
+            || echo "Instagram feed not updated; the site will show its built-in photos."
+          rm -f instagram.tmp
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
