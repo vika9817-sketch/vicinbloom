@@ -1,0 +1,52 @@
+name: Publish approved testimonial
+
+# Vic approves a testimonial by opening the prefilled "Approve testimonial" issue
+# from the Formspree email. Only issues opened by the site owner are published.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  publish:
+    if: startsWith(github.event.issue.title, 'Approve testimonial') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add testimonial to testimonials.json
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, datetime
+          m = re.search(r"```json\s*(\{.*?\})\s*```", os.environ["BODY"], re.S)
+          if not m:
+              raise SystemExit("No testimonial found in the issue")
+          t = json.loads(m.group(1))
+          entry = {
+              "name": str(t.get("name", "")).strip()[:40],
+              "workshop": str(t.get("workshop", "")).strip()[:60],
+              "text": str(t.get("text", "")).strip()[:600],
+              "added": datetime.date.today().isoformat(),
+          }
+          if not entry["text"]:
+              raise SystemExit("Empty testimonial")
+          data = json.load(open("testimonials.json", encoding="utf-8")) if os.path.exists("testimonials.json") else []
+          data.append(entry)
+          json.dump(data, open("testimonials.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+      - name: Commit, publish and close
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "vicinbloom-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add testimonials.json
+          git commit -m "Publish testimonial (#${{ github.event.issue.number }})"
+          git push
+          gh workflow run "Azure Static Web Apps CI/CD" --ref main
+          gh issue close ${{ github.event.issue.number }} --comment "Published 🌸 It will be live on vicinbloom.nl in about 2 minutes."

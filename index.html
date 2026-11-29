@@ -78,6 +78,15 @@ header.site{position:sticky;top:0;z-index:50;background:var(--cream);height:115p
 .testi .dots{position:absolute;bottom:50px;display:flex;gap:12px}
 .testi .dots button{width:6px;height:6px;border-radius:50%;border:0;background:#e8e6e6;opacity:.6;cursor:pointer;padding:0}
 .testi .dots button.on{background:#fff;opacity:1}
+.testi .who{display:block;margin-top:18px;font-family:var(--avenir,inherit);font-size:16px;letter-spacing:.04em;opacity:.8}
+.share{text-align:center;padding:50px 20px 10px}
+.share .open{background:none;border:1px solid var(--dark);color:var(--dark);font:inherit;font-size:16px;padding:12px 28px;cursor:pointer}
+.share .box{max-width:520px;margin:30px auto 0;text-align:left;display:none}
+.share .box.on{display:block}
+.share h3{font-size:clamp(28px,3vw,40px);text-align:center;margin-bottom:10px}
+.share .lead{text-align:center;font-size:15px;margin-bottom:28px}
+.f .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+.f .check input{width:auto;height:auto;margin-top:3px}
 .gift{height:648px;background:url(img/9987.jpg) center/cover;display:flex;align-items:center;justify-content:center}
 .gift .box{background:var(--cream);width:480px;max-width:90%;padding:46px 40px 50px;text-align:center}
 .gift h3{font-size:39px;line-height:1.2}
@@ -320,6 +329,23 @@ form.f.wide{width:500px}
     <div class="slide">"Vic offers beautiful flower workshops, you can tell she loves doing flower arrangements and she is super knowledgeable on it. She also helps you as much as needed for those of us that struggle by putting the bouquet together. If you get the chance, don't miss the possibility to join her for a workshop!"</div>
     <button class="arr next" aria-label="Next">&#x203A;</button>
     <div class="dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+  </div>
+
+  <div class="share" id="share">
+    <button class="open" type="button" id="shareOpen">Share your experience</button>
+    <div class="box" id="shareBox">
+      <h3 class="serif">Made a bouquet with me?</h3>
+      <p class="lead">I’d love to hear how it felt. Your words may bloom right here on the page.</p>
+      <form class="f" data-form="Testimonial" novalidate>
+        <div class="fld"><label>Your first name *</label><input name="Name" maxlength="40" required></div>
+        <div class="fld"><label>Which workshop did you join?</label><input name="Workshop" maxlength="60" placeholder="e.g. Wild flowers picking"></div>
+        <div class="fld"><label>Your experience *</label><textarea name="Experience" maxlength="600" required></textarea><div class="hint">Up to 600 characters</div></div>
+        <div class="fld"><label class="check"><input type="checkbox" name="Consent" value="Yes" required> I agree that my first name and words may be shown on vicinbloom.nl</label></div>
+        <input type="hidden" name="Approve and publish (click to approve)" value="">
+        <button type="submit">Send</button>
+        <p class="msg"></p>
+      </form>
+    </div>
   </div>
 
   <div class="gift">
@@ -565,13 +591,32 @@ form.f.wide{width:500px}
   });
 
   // Testimonials
-  var slides = document.querySelectorAll("#testi .slide"), dots = document.querySelectorAll("#testi .dots button"), cur = 0, timer;
+  var testi = document.getElementById("testi"), dotsBox = testi.querySelector(".dots"), slides, dots, cur = 0, timer;
+  function refresh(){
+    slides = testi.querySelectorAll(".slide");
+    dotsBox.innerHTML = "";
+    slides.forEach(function(s,k){ var b = document.createElement("button"); b.setAttribute("aria-label","Slide "+(k+1)); b.onclick = function(){ go(k); auto(); }; dotsBox.appendChild(b); });
+    dots = dotsBox.querySelectorAll("button"); go(cur);
+  }
   function go(i){ cur = (i+slides.length)%slides.length; slides.forEach(function(s,k){ s.classList.toggle("on",k===cur); }); dots.forEach(function(d,k){ d.classList.toggle("on",k===cur); }); }
   function auto(){ clearInterval(timer); timer = setInterval(function(){ go(cur+1); }, 6000); }
-  document.querySelector("#testi .prev").onclick = function(){ go(cur-1); auto(); };
-  document.querySelector("#testi .next").onclick = function(){ go(cur+1); auto(); };
-  dots.forEach(function(d,k){ d.onclick = function(){ go(k); auto(); }; });
-  auto();
+  testi.querySelector(".prev").onclick = function(){ go(cur-1); auto(); };
+  testi.querySelector(".next").onclick = function(){ go(cur+1); auto(); };
+  refresh(); auto();
+  fetch("testimonials.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(list){
+    var next = testi.querySelector(".next");
+    (list || []).slice().reverse().forEach(function(t){
+      if (!t || !t.text) return;
+      var d = document.createElement("div"); d.className = "slide";
+      d.appendChild(document.createTextNode("\u201C" + t.text + "\u201D"));
+      if (t.name) { var w = document.createElement("span"); w.className = "who"; w.textContent = "\u2014 " + t.name + (t.workshop ? ", " + t.workshop : ""); d.appendChild(w); }
+      testi.insertBefore(d, next);
+    });
+    refresh();
+  }).catch(function(){});
+
+  // Share-your-experience form
+  document.getElementById("shareOpen").onclick = function(){ document.getElementById("shareBox").classList.add("on"); this.style.display = "none"; };
 
   // Instagram strip
   var feed = document.getElementById("feed");
@@ -605,7 +650,7 @@ form.f.wide{width:500px}
       e.preventDefault();
       var msg = f.querySelector(".msg"), ok = true;
       f.querySelectorAll("[required]").forEach(function(i){
-        var bad = !i.value.trim() || (i.type==="email" && !/^\S+@\S+\.\S+$/.test(i.value));
+        var bad = (i.type==="checkbox" ? !i.checked : !i.value.trim()) || (i.type==="email" && !/^\S+@\S+\.\S+$/.test(i.value));
         i.style.borderColor = bad ? "#b3261e" : "";
         if (bad) ok = false;
       });
@@ -614,9 +659,14 @@ form.f.wide{width:500px}
         msg.textContent = "Thanks! (Preview only: this form isn’t connected yet, so nothing was sent.)";
         msg.classList.add("on"); return;
       }
-      var data = new FormData(f); data.append("_subject", f.dataset.form);
+      if (f.dataset.form === "Testimonial") {
+        var t = {name: f.Name.value.trim(), workshop: f.Workshop.value.trim(), text: f.Experience.value.trim()};
+        var body = "Click **Submit new issue** below to publish this testimonial on vicinbloom.nl.\n\n```json\n" + JSON.stringify(t, null, 2) + "\n```";
+        f.querySelector('input[type=hidden]').value = "https://github.com/vika9817-sketch/vicinbloom/issues/new?title=" + encodeURIComponent("Approve testimonial: " + t.name) + "&body=" + encodeURIComponent(body);
+      }
+      var data = new FormData(f); data.append("_subject", f.dataset.form === "Testimonial" ? "New testimonial from " + f.Name.value.trim() : f.dataset.form);
       fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}})
-        .then(function(r){ if(!r.ok) throw 0; msg.textContent = "Thanks for submitting!"; f.reset(); })
+        .then(function(r){ if(!r.ok) throw 0; msg.textContent = f.dataset.form === "Testimonial" ? "Thank you so much! Your words will appear here soon." : "Thanks for submitting!"; f.reset(); })
         .catch(function(){ msg.textContent = "Something went wrong. Please email vika9817@gmail.com."; })
         .then(function(){ msg.classList.add("on"); });
     });
