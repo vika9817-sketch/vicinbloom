@@ -79,8 +79,13 @@ header.site{position:sticky;top:0;z-index:50;background:var(--cream);height:115p
 .testi .dots button{width:6px;height:6px;border-radius:50%;border:0;background:#e8e6e6;opacity:.6;cursor:pointer;padding:0}
 .testi .dots button.on{background:#fff;opacity:1}
 .testi .who{display:block;margin-top:18px;font-family:var(--avenir,inherit);font-size:16px;letter-spacing:.04em;opacity:.8}
-.share{text-align:center;padding:50px 20px 10px}
-.share .open{background:none;border:1px solid var(--dark);color:var(--dark);font:inherit;font-size:16px;padding:12px 28px;cursor:pointer}
+.share{text-align:center;padding:0 20px 60px;background:var(--dark);color:var(--cream)}
+.share .open{background:none;border:1px solid var(--cream);color:var(--cream);font:inherit;font-size:16px;padding:12px 28px;cursor:pointer;transition:background .2s,color .2s}
+.share .open:hover{background:var(--cream);color:var(--dark)}
+.share .f label,.share .f .msg{color:var(--cream)}
+.share .f .hint{color:rgba(255,255,255,.65)}
+.share .f input,.share .f textarea{border-color:rgba(255,255,255,.35)}
+.share .f button{background:var(--cream);color:var(--dark)}
 .share .box{max-width:520px;margin:30px auto 0;text-align:left;display:none}
 .share .box.on{display:block}
 .share h3{font-size:clamp(28px,3vw,40px);text-align:center;margin-bottom:10px}
