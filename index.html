@@ -374,7 +374,7 @@ form.f.wide{width:500px}
   <div class="gift">
     <div class="box">
       <h3 class="serif">Looking for a special gift?</h3>
-      <p>We’ve got you - choose a gift card for any amount or a specific floral workshop.</p>
+      <p>We’ve got you - gift a floral workshop, a flower subscription, or a gift card for any amount.</p>
       <a class="btn" href="#giftcard" style="letter-spacing:0;font-size:14px;font-family:var(--avenir)">More</a>
     </div>
   </div>
@@ -404,14 +404,14 @@ form.f.wide{width:500px}
 <section class="page" id="p-giftcard">
   <div class="intro">
     <h1 class="serif">Giftcard</h1>
-    <p>Give a floral workshop experience - creative, calming, and memorable.</p>
-    <p>This gift card invites your loved one to design their own floral arrangement in a warm and inspiring atmosphere.<br>Each workshop is hands-on, beginner-friendly, and includes all flowers and materials, guided step by step. Perfect for birthdays, special occasions, or simply a thoughtful surprise.</p>
+    <p>Give the gift of flowers - an experience to remember, or fresh blooms that keep arriving.</p>
+    <p><b>A floral workshop</b> invites your loved one to design their own arrangement in a warm and inspiring atmosphere - hands-on, beginner-friendly, with all flowers and materials included.<br><b>A flower subscription</b> brings them hand-arranged seasonal bouquets on a rhythm you choose, made to their style.<br>Perfect for birthdays, special occasions, or simply a thoughtful surprise.</p>
     <a class="btn" href="#giftform" data-scroll="giftform">Buy</a>
   </div>
   <div class="three">
-    <div class="c"><img src="img/9972.jpg" alt=""><div class="t"><h4>Choose your gift</h4><ul><li>Any amount - let them choose their preferred workshop</li><li>Specific workshop - gift a spot for a selected experience</li></ul></div></div>
-    <div class="c"><img src="img/9950.jpg" alt=""><div class="t"><h4>How it works</h4><ul><li>Explore available workshops on the website</li><li>Choose a preferred date and theme</li><li>Reserve the spot by contacting via email</li></ul></div></div>
-    <div class="c"><img src="img/9969.jpg" alt=""><div class="t"><h4>Good to know</h4><ul><li>All flowers and materials provided</li><li>No experience needed</li><li>Valid for any available workshop date</li></ul></div></div>
+    <div class="c"><img src="img/9972.jpg" alt=""><div class="t"><h4>Choose your gift</h4><ul><li>Workshop - gift a spot for a selected experience</li><li>Flower subscription - a set number of bouquets, e.g. monthly for 3 months</li><li>Any amount - let them choose a workshop or flowers</li></ul></div></div>
+    <div class="c"><img src="img/9950.jpg" alt=""><div class="t"><h4>How it works</h4><ul><li>Fill in the form below and choose the gift</li><li>I get back to you with the gift card and details</li><li>They pick a workshop date - or share their style and address for their bouquets</li></ul></div></div>
+    <div class="c"><img src="img/9969.jpg" alt=""><div class="t"><h4>Good to know</h4><ul><li>Workshops: all flowers and materials provided, no experience needed</li><li>Subscriptions: seasonal bouquets, delivery or pick-up arranged with the receiver</li><li>Valid for any available workshop date</li></ul></div></div>
   </div>
   <div class="formsec" id="giftform">
     <div class="left">
@@ -423,6 +423,11 @@ form.f.wide{width:500px}
       <div class="fld"><label>Your name *</label><input name="Your name" required></div>
       <div class="fld"><label>Your email *</label><input name="Your email" type="email" required></div>
       <div class="fld"><label>Your phone *</label><div class="phone"><span>🇳🇱 +31</span><input name="Your phone" type="tel" required></div></div>
+      <div class="fld"><label>What would you like to gift? *</label>
+        <select name="Gift type" required><option value=""></option><option>Floral workshop</option><option>Flower subscription</option><option>Gift card - any amount</option><option>Not sure yet</option></select></div>
+      <div class="fld"><label>Amount or budget</label><input name="Amount or budget" placeholder="e.g. €50"><div class="hint">For a subscription: e.g. 3 bouquets, once a month</div></div>
+      <div class="fld"><label>Receiver’s name</label><input name="Receiver name"></div>
+      <div class="fld"><label>Message for the card</label><textarea name="Card message"></textarea></div>
       <div class="fld"><label>How would you like the giftcard to be sent? *</label>
         <select name="Delivery" required><option value=""></option><option>Send it to me</option><option>Send it to receiver directly</option></select></div>
       <button type="submit">Submit</button>
