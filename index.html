@@ -187,6 +187,17 @@ form.f.wide{width:500px}
 .plan h2{font-size:65px}
 .plan .sub{font-size:14px;margin:14px 0 20px}
 .plan form{text-align:left;margin:0 auto}
+.sub-page .band{background:var(--sage)}
+.sub-page .get .boxes div{background:var(--sage);border-color:transparent}
+.sub-page .how .t{background:var(--dark);color:var(--cream)}
+.sub-page .plan{background:var(--olive);padding-top:70px;margin-top:20px}
+.f .chips{display:flex;flex-wrap:wrap;gap:8px 18px}
+.f .chips label{display:flex;align-items:center;gap:8px;font-size:14px;margin:0;cursor:pointer}
+.f .chips input{width:auto;height:auto;accent-color:var(--dark)}
+.done{text-align:center}
+.done h3{font-size:clamp(30px,3vw,42px);margin-bottom:14px}
+.done p{font-size:16px;line-height:1.6}
+.done .btn{margin-top:28px;background:var(--cream);color:var(--dark)}
 
 /* FAQ */
 .faq{max-width:980px;margin:35px auto 70px;padding:32px}
@@ -289,11 +300,10 @@ form.f.wide{width:500px}
   <nav>
     <a href="#home">Home</a>
     <a href="#giftcard">Giftcard</a>
-    <a href="#wild-flowers-picking">Wild Flowers Picking</a>
     <a href="#on-demand-workshop">On Demand Flower Workshop</a>
+    <a href="#flower-subscription">Flower Subscription</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
-    <a href="#shop">Shop</a>
   </nav>
 </div>
 
@@ -319,6 +329,10 @@ form.f.wide{width:500px}
   <div class="split">
     <div class="txt bg-sage"><h3 class="serif">On-demand workshop</h3><div><a class="btn" href="#on-demand-workshop">More</a></div></div>
     <div class="img"><img src="img/9979.jpg" alt=""></div>
+  </div>
+  <div class="split rev">
+    <div class="img"><img src="img/9956.jpg" alt="Fresh seasonal flowers by Vic in bloom"></div>
+    <div class="txt bg-olive"><h3 class="serif">Flower subscription</h3><div><a class="btn" href="#flower-subscription">More</a></div></div>
   </div>
 
   <div class="stats">
@@ -481,6 +495,66 @@ form.f.wide{width:500px}
   </div>
 </section>
 
+<section class="page sub-page" id="p-flower-subscription">
+  <div class="band">
+    <h1 class="serif">Fresh flowers, on your rhythm</h1>
+    <p>A flower subscription made around your budget, your schedule and your style — seasonal blooms, arranged by hand, again and again.</p>
+  </div>
+  <div class="split" style="min-height:615px">
+    <div class="txt" style="padding-left:83px">
+      <h3 class="serif" style="font-size:51px;max-width:431px">What is a flower subscription?</h3>
+      <p style="font-size:16px;margin-top:50px;max-width:473px">Fresh flowers in your home or office, regularly — without having to think about it.<br>You choose your budget and how often you’d like flowers, tell me a little about your style, and I create a bouquet for you each time with what’s most beautiful that season.</p>
+      <p style="font-size:16px;margin-top:24px;max-width:473px">For yourself, for your workspace, or as a gift that keeps blooming.</p>
+    </div>
+    <div class="img"><img src="img/9978.jpg" alt="Bouquets made by Vic in bloom"></div>
+  </div>
+  <div class="get" style="padding-top:30px"><h2>What you get</h2><div class="boxes">
+    <div>A hand-arranged bouquet of seasonal flowers every time — never the same twice.</div>
+    <div>Flowers made to your budget and taste: soft and romantic, wild and garden-like, bold and colourful — or a surprise.</div>
+    <div>Your own rhythm: weekly, every two weeks or monthly — whatever suits your space.</div>
+  </div></div>
+  <div class="how">
+    <img src="img/9949.jpg" alt="">
+    <div class="t"><h3 class="serif">How it works</h3><ul>
+      <li>You fill in the form below with your budget, cadence and style</li>
+      <li>I get back to you to confirm the details and your first date</li>
+      <li>Your fresh flowers arrive on your rhythm</li></ul></div>
+  </div>
+  <div class="plan">
+    <h2 class="serif">Start your subscription</h2>
+    <p class="sub">Tell me what you have in mind. Your order is confirmed once I get back to you.</p>
+    <form class="f wide" data-form="Flower Subscription" novalidate>
+      <div class="fld"><label>Name *</label><input name="Name" required></div>
+      <div class="fld"><label>Email *</label><input name="Email" type="email" required></div>
+      <div class="fld"><label>Phone *</label><div class="phone"><span>🇳🇱 +31</span><input name="Phone" type="tel" required></div></div>
+      <div class="fld"><label>Budget per bouquet *</label><input name="Budget per bouquet" required placeholder="e.g. €40"></div>
+      <div class="fld"><label>How often? *</label><select name="Cadence" required><option value=""></option><option>Every week</option><option>Every 2 weeks</option><option>Every month</option><option>Not sure yet</option></select></div>
+      <div class="fld"><label>Preferred start date</label><input name="Start date" type="date"></div>
+      <div class="fld"><label>Delivery or pick-up? *</label><select name="Delivery or pick-up" required><option value=""></option><option>Delivery</option><option>Pick-up</option><option>Not sure yet</option></select></div>
+      <div class="fld"><label>Address (if delivery)</label><input name="Address"><div class="hint">Street, house number, postcode, city</div></div>
+      <div class="fld"><label>Style you love (pick any)</label><div class="chips">
+        <label><input type="checkbox" name="Style" value="Soft &amp; romantic"> Soft &amp; romantic</label>
+        <label><input type="checkbox" name="Style" value="Wild &amp; garden-like"> Wild &amp; garden-like</label>
+        <label><input type="checkbox" name="Style" value="Bold &amp; colourful"> Bold &amp; colourful</label>
+        <label><input type="checkbox" name="Style" value="Minimal &amp; green"> Minimal &amp; green</label>
+        <label><input type="checkbox" name="Style" value="Surprise me"> Surprise me</label>
+      </div></div>
+      <div class="fld"><label>Colours or flowers you love — or would rather avoid</label><textarea name="Preferences"></textarea></div>
+      <div class="fld"><label>Is it a gift? Anything else I should know?</label><textarea name="Notes"></textarea><div class="hint">E.g. recipient’s name, a card message, allergies, where the flowers will stand</div></div>
+      <button type="submit">Send request</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+  <div class="modal" id="subDone" aria-hidden="true">
+    <div class="box done" role="dialog" aria-modal="true" aria-label="Request received">
+      <button class="x" type="button" data-close aria-label="Close">&#x2715;</button>
+      <h3 class="serif">Thank you! 🌸</h3>
+      <p>Your request has been received.<br>Your order will be confirmed once I get back to you.</p>
+      <button class="btn" type="button" data-close>Close</button>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FAQ ================= -->
 <section class="page" id="p-faq">
   <div class="faq">
@@ -568,8 +642,8 @@ form.f.wide{width:500px}
   // (e.g. Formspree or Web3Forms set up with your email) and forms will email you.
   var FORM_ENDPOINT = "https://formspree.io/f/xaeozbby";
 
-  var pages = ["home","giftcard","wild-flowers-picking","on-demand-workshop","faq","contact","shop","chupapi-workshop"];
-  var titles = {"home":"Home","giftcard":"Giftcard","wild-flowers-picking":"Wild Flowers Picking","on-demand-workshop":"On Demand Flower Workshop","faq":"FAQ","contact":"Contact","shop":"All Products","chupapi-workshop":"Chupapi Workshop"};
+  var pages = ["home","giftcard","wild-flowers-picking","on-demand-workshop","flower-subscription","faq","contact","shop","chupapi-workshop"];
+  var titles = {"home":"Home","giftcard":"Giftcard","wild-flowers-picking":"Wild Flowers Picking","on-demand-workshop":"On Demand Flower Workshop","flower-subscription":"Flower Subscription","faq":"FAQ","contact":"Contact","shop":"All Products","chupapi-workshop":"Chupapi Workshop"};
   var menu = document.getElementById("menu");
 
   function route(){
@@ -662,6 +736,14 @@ form.f.wide{width:500px}
   // Shop buttons
   document.querySelectorAll(".buy").forEach(function(b){ b.onclick = function(){ document.getElementById("buyNote").classList.add("on"); }; });
 
+  // Subscription thank-you pop-up
+  var subDone = document.getElementById("subDone");
+  function openDone(){ subDone.classList.add("on"); subDone.setAttribute("aria-hidden","false"); document.body.classList.add("noscroll"); }
+  function closeDone(){ subDone.classList.remove("on"); subDone.setAttribute("aria-hidden","true"); document.body.classList.remove("noscroll"); }
+  subDone.querySelectorAll("[data-close]").forEach(function(b){ b.onclick = closeDone; });
+  subDone.addEventListener("click", function(e){ if (e.target === subDone) closeDone(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && subDone.classList.contains("on")) closeDone(); });
+
   // Forms
   document.querySelectorAll("form.f").forEach(function(f){
     f.addEventListener("submit", function(e){
@@ -684,7 +766,9 @@ form.f.wide{width:500px}
       }
       var data = new FormData(f); data.append("_subject", f.dataset.form === "Testimonial" ? "New testimonial from " + f.Name.value.trim() : f.dataset.form);
       fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}})
-        .then(function(r){ if(!r.ok) throw 0; msg.textContent = f.dataset.form === "Testimonial" ? "Thank you so much! Your words will appear here soon." : "Thanks for submitting!"; f.reset(); })
+        .then(function(r){ if(!r.ok) throw 0;
+          if (f.dataset.form === "Flower Subscription") { msg.textContent = ""; f.reset(); openDone(); return; }
+          msg.textContent = f.dataset.form === "Testimonial" ? "Thank you so much! Your words will appear here soon." : "Thanks for submitting!"; f.reset(); })
         .catch(function(){ msg.textContent = "Something went wrong. Please email vika9817@gmail.com."; })
         .then(function(){ msg.classList.add("on"); });
     });
