@@ -203,6 +203,13 @@ form.f.wide{width:500px}
 @media (max-width:700px){.hgift .opts{gap:26px}.hgift .opt img{width:120px;height:120px}.hgift .opt span{font-size:18px}}
 /* Bring-a-friend notes */
 .create .friend-note{margin:2px 0 8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+/* Workshop pages */
+.pick.olive .panel{background:var(--olive);color:var(--dark)}
+.pick.olive .btn.light{background:var(--dark);color:var(--cream)}
+.ws-sub{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-top:14px;opacity:.85}
+.ws-book{background:var(--sage);padding-top:70px}
+.ws-photo{height:420px;overflow:hidden}
+.ws-photo img{width:100%;height:100%;object-fit:cover}
 /* Gift card page */
 .gc-hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
 .gc-hero .txt{background:var(--olive);display:flex;flex-direction:column;justify-content:center;padding:70px 80px 70px 107px}
@@ -434,10 +441,15 @@ form.f.wide{width:500px}
     <h2 class="serif">Create with me</h2>
     <p class="friend-note">Bring a friend &amp; both get 10% off</p>
     <div class="cards">
-      <a class="card" href="https://www.instagram.com/vic.in.bloom/" target="_blank" rel="noopener">
-        <div class="ph"><img src="img/9979.jpg" alt="Flowers from a Vic in bloom workshop"><span>Coming soon</span></div>
-        <b>New workshops are blooming</b>
-        <div class="pr">Follow @vic.in.bloom to be the first to know</div>
+      <a class="card" href="#buy-yourself-that-bouquet">
+        <div class="ph"><img src="img/9977.jpg" alt="A woman holding her own bouquet"><span>12 Feb</span></div>
+        <b>Buy Yourself That Bouquet</b>
+        <div class="pr">Self-love coaching &amp; flowers</div>
+      </a>
+      <a class="card" href="#galentines-blush-bloom">
+        <div class="ph"><img src="img/9959.jpg" alt="Friends making bouquets together"><span>13 Feb</span></div>
+        <b>Galentine’s Blush &amp; Bloom</b>
+        <div class="pr">Self-makeup &amp; flowers</div>
       </a>
     </div>
   </div>
@@ -644,14 +656,75 @@ form.f.wide{width:500px}
       <div class="msg" role="status"></div>
     </form>
   </div>
-  <div class="modal" id="subDone" aria-hidden="true">
-    <div class="box done" role="dialog" aria-modal="true" aria-label="Request received">
-      <button class="x" type="button" data-close aria-label="Close">&#x2715;</button>
-      <h3 class="serif">Thank you! 🌸</h3>
-      <p>Your request has been received.<br>Your order will be confirmed once I get back to you.</p>
-      <button class="btn" type="button" data-close>Close</button>
+  </div>
+</section>
+
+<section class="page ws" id="p-buy-yourself-that-bouquet">
+  <div class="pick">
+    <div class="ph"><img src="img/9953.jpg" alt=""></div>
+    <div class="panel">
+      <h1 class="serif">Buy Yourself That Bouquet</h1>
+      <p class="ws-sub">A self-love coaching session &amp; flower workshop</p>
+      <div class="body"><p>An evening just for you. We begin with a guided coaching session about self-love - slowing down, noticing what you need, and learning to treat yourself with the same care you give others.</p><p>Then we move to the flowers: you’ll create a bouquet that is entirely yours - chosen by you, for you. Because you don’t need to wait for someone else to buy you flowers.</p></div>
+      <div class="meta"><b>Friday 12 February 2027</b><br>The exact location in Amsterdam is shared after your booking is confirmed.<br>Time &amp; price: shared soon - reserve your spot and I’ll send you all the details.</div>
+      <a class="btn light" href="#book-buy-yourself-that-bouquet" data-scroll="book-buy-yourself-that-bouquet">Reserve your spot</a>
     </div>
   </div>
+  <div class="get"><h2>What you get</h2><div class="boxes">
+    <div>A guided coaching session on self-love - gentle, honest and practical.</div>
+    <div>A hand-tied bouquet you create yourself, with seasonal flowers and all materials included.</div>
+    <div>Time for yourself in a warm, small group. No experience needed.</div>
+  </div></div>
+  <div class="closing"><p>Valentine’s week, but make it about you. Come as you are, leave with flowers you chose for yourself - and a little more love for the person who matters most.</p></div>
+  <div class="plan ws-book" id="book-buy-yourself-that-bouquet">
+    <h2 class="serif">Reserve your spot</h2>
+    <p class="sub">Bring a friend &amp; both get 10% off. Your spot is confirmed once I get back to you.</p>
+    <form class="f wide" data-form="Workshop booking: Buy Yourself That Bouquet (12 Feb)" novalidate>
+      <div class="fld"><label>Name *</label><input name="Name" required></div>
+      <div class="fld"><label>Email *</label><input name="Email" type="email" required></div>
+      <div class="fld"><label>Phone *</label><div class="phone"><span>🇳🇱 +31</span><input name="Phone" type="tel" required></div></div>
+      <div class="fld"><label>How many spots? *</label><select name="Spots" required><option value=""></option><option>1 - just me</option><option>2 - I’m bringing a friend (10% off both)</option></select></div>
+      <div class="fld"><label>Friend’s name (if bringing a friend)</label><input name="Friend name"></div>
+      <div class="fld"><label>Anything I should know?</label><textarea name="Notes"></textarea><div class="hint">Allergies, questions, or a wish for your bouquet</div></div>
+      <button type="submit">Reserve</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+  <div class="ws-photo"><img src="img/9945.jpg" alt=""></div>
+</section>
+
+<section class="page ws" id="p-galentines-blush-bloom">
+  <div class="pick olive">
+    <div class="ph"><img src="img/9938.jpg" alt=""></div>
+    <div class="panel">
+      <h1 class="serif">Galentine’s Blush &amp; Bloom</h1>
+      <p class="ws-sub">A self-makeup &amp; flower workshop for you and your girls</p>
+      <div class="body"><p>Celebrate the friendships that make you bloom. We start with a relaxed self-makeup session - easy tips for a fresh, glowy look you can recreate every day.</p><p>Then it’s flower time: together we’ll create beautiful bouquets, laugh a lot and celebrate each other the Galentine’s way.</p></div>
+      <div class="meta"><b>Saturday 13 February 2027</b><br>The exact location in Amsterdam is shared after your booking is confirmed.<br>Time &amp; price: shared soon - reserve your spot and I’ll send you all the details.</div>
+      <a class="btn light" href="#book-galentines-blush-bloom" data-scroll="book-galentines-blush-bloom">Reserve your spot</a>
+    </div>
+  </div>
+  <div class="get"><h2>What you get</h2><div class="boxes">
+    <div>Easy self-makeup tips for a fresh, natural glow you can do yourself.</div>
+    <div>Your own bouquet made with seasonal flowers - all flowers and materials included.</div>
+    <div>A fun evening to celebrate friendship. Bring your best friend and both get 10% off.</div>
+  </div></div>
+  <div class="closing"><p>Grab your favourite girls and let’s bloom together - a little blush, a lot of flowers, and an evening to remember.</p></div>
+  <div class="plan ws-book" id="book-galentines-blush-bloom">
+    <h2 class="serif">Reserve your spot</h2>
+    <p class="sub">Bring a friend &amp; both get 10% off. Your spot is confirmed once I get back to you.</p>
+    <form class="f wide" data-form="Workshop booking: Galentine’s Blush & Bloom (13 Feb)" novalidate>
+      <div class="fld"><label>Name *</label><input name="Name" required></div>
+      <div class="fld"><label>Email *</label><input name="Email" type="email" required></div>
+      <div class="fld"><label>Phone *</label><div class="phone"><span>🇳🇱 +31</span><input name="Phone" type="tel" required></div></div>
+      <div class="fld"><label>How many spots? *</label><select name="Spots" required><option value=""></option><option>1 - just me</option><option>2 - I’m bringing a friend (10% off both)</option></select></div>
+      <div class="fld"><label>Friend’s name (if bringing a friend)</label><input name="Friend name"></div>
+      <div class="fld"><label>Anything I should know?</label><textarea name="Notes"></textarea><div class="hint">Allergies, questions, or a wish for your bouquet</div></div>
+      <button type="submit">Reserve</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+  <div class="ws-photo"><img src="img/9974.jpg" alt=""></div>
 </section>
 
 <!-- ================= FAQ ================= -->
@@ -724,6 +797,13 @@ form.f.wide{width:500px}
     </div>
   </div>
 </section>
+  <div class="modal" id="subDone" aria-hidden="true">
+    <div class="box done" role="dialog" aria-modal="true" aria-label="Request received">
+      <button class="x" type="button" data-close aria-label="Close">&#x2715;</button>
+      <h3 class="serif">Thank you! 🌸</h3>
+      <p id="subDoneText">Your request has been received.<br>Your order will be confirmed once I get back to you.</p>
+      <button class="btn" type="button" data-close>Close</button>
+    </div>
 </main>
 
 <footer class="site">
@@ -741,8 +821,8 @@ form.f.wide{width:500px}
   // (e.g. Formspree or Web3Forms set up with your email) and forms will email you.
   var FORM_ENDPOINT = "https://formspree.io/f/xaeozbby";
 
-  var pages = ["home","giftcard","wild-flowers-picking","on-demand-workshop","flower-subscription","faq","contact","shop","chupapi-workshop"];
-  var titles = {"home":"Home","giftcard":"Giftcard","wild-flowers-picking":"Wild Flowers Picking","on-demand-workshop":"On Demand Flower Workshop","flower-subscription":"Flower Subscription","faq":"FAQ","contact":"Contact","shop":"All Products","chupapi-workshop":"Chupapi Workshop"};
+  var pages = ["home","giftcard","wild-flowers-picking","on-demand-workshop","flower-subscription","buy-yourself-that-bouquet","galentines-blush-bloom","faq","contact","shop","chupapi-workshop"];
+  var titles = {"home":"Home","giftcard":"Giftcard","wild-flowers-picking":"Wild Flowers Picking","on-demand-workshop":"On Demand Flower Workshop","flower-subscription":"Flower Subscription","buy-yourself-that-bouquet":"Buy Yourself That Bouquet - 12 Feb","galentines-blush-bloom":"Galentine’s Blush & Bloom - 13 Feb","faq":"FAQ","contact":"Contact","shop":"All Products","chupapi-workshop":"Chupapi Workshop"};
   var menu = document.getElementById("menu");
 
   function route(){
@@ -837,7 +917,7 @@ form.f.wide{width:500px}
 
   // Subscription thank-you pop-up
   var subDone = document.getElementById("subDone");
-  function openDone(){ subDone.classList.add("on"); subDone.setAttribute("aria-hidden","false"); document.body.classList.add("noscroll"); }
+  function openDone(t){ if (t) document.getElementById("subDoneText").innerHTML = t; subDone.classList.add("on"); subDone.setAttribute("aria-hidden","false"); document.body.classList.add("noscroll"); }
   function closeDone(){ subDone.classList.remove("on"); subDone.setAttribute("aria-hidden","true"); document.body.classList.remove("noscroll"); }
   subDone.querySelectorAll("[data-close]").forEach(function(b){ b.onclick = closeDone; });
   subDone.addEventListener("click", function(e){ if (e.target === subDone) closeDone(); });
@@ -876,7 +956,8 @@ form.f.wide{width:500px}
       var data = new FormData(f); data.append("_subject", f.dataset.form === "Testimonial" ? "New testimonial from " + f.Name.value.trim() : f.dataset.form);
       fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}})
         .then(function(r){ if(!r.ok) throw 0;
-          if (f.dataset.form === "Flower Subscription") { msg.textContent = ""; f.reset(); openDone(); return; }
+          if (f.dataset.form === "Flower Subscription") { msg.textContent = ""; f.reset(); openDone("Your request has been received.<br>Your order will be confirmed once I get back to you."); return; }
+          if (f.dataset.form.indexOf("Workshop booking") === 0) { msg.textContent = ""; f.reset(); openDone("Your request has been received.<br>Your spot will be confirmed once I get back to you."); return; }
           msg.textContent = f.dataset.form === "Testimonial" ? "Thank you so much! Your words will appear here soon." : "Thanks for submitting!"; f.reset(); })
         .catch(function(){ msg.textContent = "Something went wrong. Please email vika9817@gmail.com."; })
         .then(function(){ msg.classList.add("on"); });
