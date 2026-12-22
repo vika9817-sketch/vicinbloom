@@ -201,6 +201,10 @@ form.f.wide{width:500px}
 .hgift .opt span{font-family:var(--serif);font-weight:400;font-size:22px}
 .hgift .btn{background:var(--cream);color:var(--dark);width:auto;padding:0 28px}
 @media (max-width:700px){.hgift .opts{gap:26px}.hgift .opt img{width:120px;height:120px}.hgift .opt span{font-size:18px}}
+/* Bring-a-friend notes */
+.create .friend-note{display:inline-block;margin-top:30px;font-size:15px;background:var(--cream);padding:8px 18px;border-radius:20px}
+.hgift .opt .friend{font-style:normal;font-size:13px;letter-spacing:.03em;background:var(--olive);color:var(--dark);padding:4px 12px;border-radius:20px;margin-top:-6px}
+.gc-card .friend-tag{align-self:flex-start;font-size:13px;background:var(--dark);color:var(--cream);padding:5px 12px;border-radius:20px;margin-bottom:14px}
 /* Gift card page */
 .gc-hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
 .gc-hero .txt{background:var(--olive);display:flex;flex-direction:column;justify-content:center;padding:70px 80px 70px 107px}
@@ -214,7 +218,7 @@ form.f.wide{width:500px}
 .home-gift .txt{padding-left:104px}
 .gc-choose{text-align:center;padding:80px 20px 90px}
 .gc-choose h2,.gc-steps h2{font-size:clamp(38px,4vw,56px)}
-.gc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,340px));gap:32px;justify-content:center;margin-top:44px}
+.gc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:32px;justify-content:center;margin-top:44px}
 .gc-card{display:flex;flex-direction:column;text-align:left;background:var(--sage)}
 .gc-card img{width:100%;height:300px;object-fit:cover}
 .gc-card .t{display:flex;flex-direction:column;flex:1;padding:26px 26px 30px}
@@ -375,9 +379,8 @@ form.f.wide{width:500px}
     <h2 class="serif">Looking for a special gift?</h2>
     <p>Give the gift of flowers - an experience to remember, or fresh blooms that keep arriving.</p>
     <div class="opts">
-      <a href="#giftcard" class="opt"><img src="img/9972.jpg" alt=""><span>Floral workshop</span></a>
+      <a href="#giftcard" class="opt"><img src="img/9972.jpg" alt=""><span>Floral workshop</span><em class="friend">Bring a friend: −10% for both</em></a>
       <a href="#giftcard" class="opt"><img src="img/9957.jpg" alt=""><span>Flower subscription</span></a>
-      <a href="#giftcard" class="opt"><img src="img/9969.jpg" alt=""><span>Any amount</span></a>
     </div>
     <a class="btn" href="#giftcard">Choose a gift</a>
   </div>
@@ -437,6 +440,7 @@ form.f.wide{width:500px}
         <div class="pr">Follow @vic.in.bloom to be the first to know</div>
       </a>
     </div>
+    <p class="friend-note">Bring a friend &amp; get <b>10% off</b> both reservations</p>
   </div>
 
   <div class="follow">
@@ -477,7 +481,7 @@ form.f.wide{width:500px}
     <div class="gc-cards">
       <div class="gc-card">
         <img src="img/9972.jpg" alt="">
-        <div class="t"><h3 class="serif">Floral workshop</h3>
+        <div class="t"><span class="friend-tag">Bring a friend &amp; get 10% off both reservations</span><h3 class="serif">Floral workshop</h3>
           <p>A spot at a hands-on workshop. Beginner-friendly, all flowers and materials included - they leave with their own arrangement.</p>
           <a class="btn" href="#giftform" data-gift="Floral workshop">Choose</a></div>
       </div>
@@ -486,12 +490,6 @@ form.f.wide{width:500px}
         <div class="t"><h3 class="serif">Flower subscription</h3>
           <p>Hand-arranged seasonal bouquets on a rhythm you choose - for example once a month for three months.</p>
           <a class="btn" href="#giftform" data-gift="Flower subscription">Choose</a></div>
-      </div>
-      <div class="gc-card">
-        <img src="img/9969.jpg" alt="">
-        <div class="t"><h3 class="serif">Any amount</h3>
-          <p>Not sure what they’d love most? Choose an amount and let them pick a workshop or flowers themselves.</p>
-          <a class="btn" href="#giftform" data-gift="Gift card - any amount">Choose</a></div>
       </div>
     </div>
   </div>
@@ -521,8 +519,8 @@ form.f.wide{width:500px}
       <div class="fld"><label>Your email *</label><input name="Your email" type="email" required></div>
       <div class="fld"><label>Your phone *</label><div class="phone"><span>🇳🇱 +31</span><input name="Your phone" type="tel" required></div></div>
       <div class="fld"><label>What would you like to gift? *</label>
-        <select name="Gift type" required><option value=""></option><option>Floral workshop</option><option>Flower subscription</option><option>Gift card - any amount</option><option>Not sure yet</option></select></div>
-      <div class="fld"><label>Amount or budget</label><input name="Amount or budget" placeholder="e.g. €50"><div class="hint">For a subscription: e.g. 3 bouquets, once a month</div></div>
+        <select name="Gift type" required><option value=""></option><option>Floral workshop</option><option>Flower subscription</option><option>Not sure yet</option></select></div>
+      <div class="fld"><label>Amount or budget</label><input name="Amount or budget" placeholder="e.g. 1 workshop spot, or €40 per bouquet"><div class="hint">For a subscription: e.g. 3 bouquets, once a month</div></div>
       <div class="fld"><label>Receiver’s name</label><input name="Receiver name"></div>
       <div class="fld"><label>Message for the card</label><textarea name="Card message"></textarea></div>
       <div class="fld"><label>How would you like the giftcard to be sent? *</label>
