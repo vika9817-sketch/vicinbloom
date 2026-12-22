@@ -188,6 +188,45 @@ form.f.wide{width:500px}
 .plan h2{font-size:65px}
 .plan .sub{font-size:14px;margin:14px 0 20px}
 .plan form{text-align:left;margin:0 auto}
+/* Gift card page */
+.gc-hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.gc-hero .txt{background:var(--olive);display:flex;flex-direction:column;justify-content:center;padding:70px 80px 70px 107px}
+.gc-hero .kicker{font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.gc-hero h1{font-size:clamp(44px,5vw,65px);line-height:1;margin-top:18px;max-width:460px}
+.gc-hero p{font-size:18px;margin-top:28px;max-width:440px}
+.gc-hero .btn{margin-top:36px;width:auto;padding:0 26px}
+.gc-hero .img{position:relative;overflow:hidden;min-height:360px}
+.gc-hero .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gc-choose{text-align:center;padding:80px 20px 90px}
+.gc-choose h2,.gc-steps h2{font-size:clamp(38px,4vw,56px)}
+.gc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,340px));gap:32px;justify-content:center;margin-top:44px}
+.gc-card{display:flex;flex-direction:column;text-align:left;background:var(--sage)}
+.gc-card img{width:100%;height:300px;object-fit:cover}
+.gc-card .t{display:flex;flex-direction:column;flex:1;padding:26px 26px 30px}
+.gc-card h3{font-size:28px;line-height:1.2}
+.gc-card p{font-size:15px;line-height:1.7;margin:12px 0 22px;flex:1}
+.gc-card .btn{align-self:flex-start}
+.gc-steps{background:var(--dark);color:var(--cream);text-align:center;padding:80px 20px 90px}
+.gc-steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:48px;justify-content:center;margin-top:48px;padding:0}
+.gc-steps li b{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border:1px solid var(--cream);border-radius:50%;font-family:var(--serif);font-weight:400;font-size:22px}
+.gc-steps h4{font-family:var(--serif);font-weight:400;font-size:24px;margin:20px 0 10px}
+.gc-steps p{font-size:15px;line-height:1.7;opacity:.9}
+.gc-order{display:grid;grid-template-columns:minmax(0,440px) auto;gap:70px;justify-content:center;align-items:start;padding:90px 40px 100px;background:var(--sage)}
+.gc-order h2{font-size:clamp(38px,4vw,52px);line-height:1.1}
+.gc-order .side>p{font-size:16px;margin-top:16px}
+.gc-order .note{margin:24px 0 30px;padding-left:20px;font-size:15px;line-height:1.9}
+.gc-order .side img{width:100%;height:300px;object-fit:cover}
+.gc-order form.f{width:420px;justify-self:start}
+@media (max-width:1000px){
+  .gc-hero{grid-template-columns:1fr}
+  .gc-hero .txt{padding:60px 28px}
+  .gc-hero .img{order:-1;min-height:320px}
+  .gc-cards,.gc-steps ol{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+  .gc-order{grid-template-columns:1fr;padding:60px 20px 70px;gap:30px}
+  .gc-order .side img{display:none}
+  .gc-order form.f{width:100%}
+}
+
 .sub-page .band{background:var(--sage)}
 .sub-page .get .boxes div{background:var(--sage);border-color:transparent}
 .sub-page .how .t{background:var(--dark);color:var(--cream)}
@@ -402,23 +441,60 @@ form.f.wide{width:500px}
 </section>
 
 <!-- ================= GIFTCARD ================= -->
-<section class="page" id="p-giftcard">
-  <div class="intro">
-    <h1 class="serif">Giftcard</h1>
-    <p>Give the gift of flowers - an experience to remember, or fresh blooms that keep arriving.</p>
-    <p><b>A floral workshop</b> invites your loved one to design their own arrangement in a warm and inspiring atmosphere - hands-on, beginner-friendly, with all flowers and materials included.<br><b>A flower subscription</b> brings them hand-arranged seasonal bouquets on a rhythm you choose, made to their style.<br>Perfect for birthdays, special occasions, or simply a thoughtful surprise.</p>
-    <a class="btn" href="#giftform" data-scroll="giftform">Buy</a>
+<section class="page gc" id="p-giftcard">
+  <div class="gc-hero">
+    <div class="txt">
+      <span class="kicker">Gift card</span>
+      <h1 class="serif">Give the gift of flowers</h1>
+      <p>An evening of creating with flowers, or fresh bouquets that keep arriving - a present that feels personal, calming and beautiful.</p>
+      <a class="btn" href="#giftform" data-scroll="giftform">Order a gift card</a>
+    </div>
+    <div class="img"><img src="img/9936.jpg" alt="Flowers from a Vic in bloom workshop"></div>
   </div>
-  <div class="three">
-    <div class="c"><img src="img/9972.jpg" alt=""><div class="t"><h4>Choose your gift</h4><ul><li>Workshop - gift a spot for a selected experience</li><li>Flower subscription - a set number of bouquets, e.g. monthly for 3 months</li><li>Any amount - let them choose a workshop or flowers</li></ul></div></div>
-    <div class="c"><img src="img/9950.jpg" alt=""><div class="t"><h4>How it works</h4><ul><li>Fill in the form below and choose the gift</li><li>I get back to you with the gift card and details</li><li>They pick a workshop date - or share their style and address for their bouquets</li></ul></div></div>
-    <div class="c"><img src="img/9969.jpg" alt=""><div class="t"><h4>Good to know</h4><ul><li>Workshops: all flowers and materials provided, no experience needed</li><li>Subscriptions: seasonal bouquets, delivery or pick-up arranged with the receiver</li><li>Valid for any available workshop date</li></ul></div></div>
+
+  <div class="gc-choose">
+    <h2 class="serif">Choose your gift</h2>
+    <div class="gc-cards">
+      <div class="gc-card">
+        <img src="img/9972.jpg" alt="">
+        <div class="t"><h3 class="serif">Floral workshop</h3>
+          <p>A spot at a hands-on workshop. Beginner-friendly, all flowers and materials included - they leave with their own arrangement.</p>
+          <a class="btn" href="#giftform" data-gift="Floral workshop">Choose</a></div>
+      </div>
+      <div class="gc-card">
+        <img src="img/9957.jpg" alt="">
+        <div class="t"><h3 class="serif">Flower subscription</h3>
+          <p>Hand-arranged seasonal bouquets on a rhythm you choose - for example once a month for three months.</p>
+          <a class="btn" href="#giftform" data-gift="Flower subscription">Choose</a></div>
+      </div>
+      <div class="gc-card">
+        <img src="img/9969.jpg" alt="">
+        <div class="t"><h3 class="serif">Any amount</h3>
+          <p>Not sure what they’d love most? Choose an amount and let them pick a workshop or flowers themselves.</p>
+          <a class="btn" href="#giftform" data-gift="Gift card - any amount">Choose</a></div>
+      </div>
+    </div>
   </div>
-  <div class="formsec" id="giftform">
-    <div class="left">
-      <h2 class="serif">Fill in the details and we’ll take care of your gift card.</h2>
-      <img class="p1" src="img/9947.jpg" alt="">
-      <img class="p2" src="img/9936.jpg" alt="">
+
+  <div class="gc-steps">
+    <h2 class="serif">How it works</h2>
+    <ol>
+      <li><b>1</b><h4>Fill in the form</h4><p>Choose the gift, the amount and add a personal message.</p></li>
+      <li><b>2</b><h4>I prepare your gift card</h4><p>I get back to you with the gift card and all the details.</p></li>
+      <li><b>3</b><h4>They enjoy their flowers</h4><p>They pick a workshop date - or share their style and address for their bouquets.</p></li>
+    </ol>
+  </div>
+
+  <div class="gc-order" id="giftform">
+    <div class="side">
+      <h2 class="serif">Order your gift card</h2>
+      <p>Fill in the details and I’ll take care of the rest.</p>
+      <ul class="note">
+        <li>No experience needed for workshops</li>
+        <li>Valid for any available workshop date</li>
+        <li>Bouquet delivery or pick-up arranged with the receiver</li>
+      </ul>
+      <img src="img/9947.jpg" alt="">
     </div>
     <form class="f" data-form="Giftcard request form" novalidate>
       <div class="fld"><label>Your name *</label><input name="Your name" required></div>
@@ -431,7 +507,7 @@ form.f.wide{width:500px}
       <div class="fld"><label>Message for the card</label><textarea name="Card message"></textarea></div>
       <div class="fld"><label>How would you like the giftcard to be sent? *</label>
         <select name="Delivery" required><option value=""></option><option>Send it to me</option><option>Send it to receiver directly</option></select></div>
-      <button type="submit">Submit</button>
+      <button type="submit">Order gift card</button>
       <div class="msg" role="status"></div>
     </form>
   </div>
@@ -749,6 +825,16 @@ form.f.wide{width:500px}
   subDone.querySelectorAll("[data-close]").forEach(function(b){ b.onclick = closeDone; });
   subDone.addEventListener("click", function(e){ if (e.target === subDone) closeDone(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && subDone.classList.contains("on")) closeDone(); });
+
+  // Gift card: "Choose" buttons preselect the gift and jump to the form
+  document.querySelectorAll("[data-gift]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var sel = document.querySelector('#giftform select[name="Gift type"]');
+      if (sel) sel.value = a.getAttribute("data-gift");
+      document.getElementById("giftform").scrollIntoView({behavior:"smooth"});
+    });
+  });
 
   // Forms
   document.querySelectorAll("form.f").forEach(function(f){
