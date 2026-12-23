@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "route": "/free-guide", "redirect": "/#free-guide", "statusCode": 302 },
+    { "route": "/free-guide/", "redirect": "/#free-guide", "statusCode": 302 }
+  ]
+}
